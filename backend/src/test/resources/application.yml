@@ -1,0 +1,20 @@
+# Configuration des tests : remplace src/main/resources/application.yml.
+# Pas d'URI Mongo : Spring Boot démarre un MongoDB embarqué (flapdoodle) sur un port libre.
+spring:
+  data:
+    mongodb:
+      database: collab_test
+      auto-index-creation: true
+  mongodb:
+    embedded:
+      version: 5.0.5
+
+app:
+  jwt:
+    secret: CleDeTestPourLesTestsDIntegrationDeFlowly-HS256-0123456789
+    expiration: 3600000
+
+logging:
+  level:
+    root: WARN
+    com.projet.collab: INFO

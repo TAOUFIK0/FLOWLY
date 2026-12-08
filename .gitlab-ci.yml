@@ -16,9 +16,22 @@ cache:
 backend_validate:
   stage: validate
   image: maven:3.9-eclipse-temurin-17
+  services:
+    - name: mongo:7
+      alias: mongo
+  variables:
+    # MongoDB du service ci-dessus au lieu du MongoDB embarqué (non supporté sur l'image Ubuntu 24.04)
+    SPRING_AUTOCONFIGURE_EXCLUDE: org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration
+    SPRING_DATA_MONGODB_URI: mongodb://mongo:27017/collab_test
   script:
     - cd backend
-    - mvn --batch-mode test
+    - mvn --batch-mode verify   # tests unitaires (*Test) + tests d'intégration (*IT)
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - backend/target/surefire-reports/TEST-*.xml
+        - backend/target/failsafe-reports/TEST-*.xml
 
 frontend_validate:
   stage: validate
